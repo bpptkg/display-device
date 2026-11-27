@@ -49,6 +49,7 @@ export const HelicorderChannel = Object.freeze({
   MESEL_HHZ_VG_00: 'MESEL_HHZ_VG_00',
   MEBAB_HHZ_VG_00: 'MEBAB_HHZ_VG_00',
   MEPAC_HHZ_VG_00: 'MEPAC_HHZ_VG_00',
+  RC834_EHZ_AM_00: 'RC834_EHZ_AM_00',
 })
 
 export const initialState = {
@@ -311,5 +312,6 @@ export default {
     [HC.MESEL_HHZ_VG_00]: initModule(HC.MESEL_HHZ_VG_00),
     [HC.MEBAB_HHZ_VG_00]: initModule(HC.MEBAB_HHZ_VG_00),
     [HC.MEPAC_HHZ_VG_00]: initModule(HC.MEPAC_HHZ_VG_00),
+    [HC.RC834_EHZ_AM_00]: initModule(HC.RC834_EHZ_AM_00),
   },
 }
