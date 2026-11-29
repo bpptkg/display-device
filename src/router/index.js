@@ -1,4 +1,4 @@
-import Vue from 'vue'
+﻿import Vue from 'vue'
 import VueRouter from 'vue-router'
 import HomeView from '@/views/home/HomeView'
 import RealtimeSeismic from '@/views/realtime/RealtimeSeismic'
@@ -164,6 +164,10 @@ const routes = [
       {
         path: 'uvcamera',
         component: () => import('../views/uvcamera/UvCam'),
+      },
+      {
+        path: 'gas-dorha',
+        component: () => import('../views/geochemistry/gas-dorha/GasDorhaView'),
       },
     ],
   },

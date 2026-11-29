@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <SidebarMenu :menu="menu" :collapsed="isCollapsed" @item-click="onItemClick">
     <template #header>
       <NewVersion />
@@ -163,6 +163,10 @@ export default {
             {
               title: 'UV Camera',
               href: '/geochemistry/uvcamera',
+            },
+            {
+              title: 'Gas Dorha',
+              href: '/geochemistry/gas-dorha',
             },
           ],
         },

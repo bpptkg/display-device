@@ -16,6 +16,9 @@
           <SidepanelMenuItem round="left" to="/geochemistry/uvcamera">
             UV Camera
           </SidepanelMenuItem>
+          <SidepanelMenuItem round="left" to="/geochemistry/gas-dorha">
+            Gas Dorha
+          </SidepanelMenuItem>
         </div>
       </SidepanelScrollContainer>
     </Sidepanel>
@@ -31,6 +34,9 @@
       </BNavItem>
       <BNavItem to="/geochemistry/uvcamera" active-class="active">
         UV Camera
+      </BNavItem>
+      <BNavItem to="/geochemistry/gas-dorha" active-class="active">
+        Gas Dorha
       </BNavItem>
     </BNav>
     <div class="content">
