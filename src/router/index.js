@@ -383,6 +383,10 @@ const routes = [
         path: 'rfap-type',
         component: () => import('../views/observation/RfapTypeView'),
       },
+      {
+        path: 'thermal-direction',
+        component: () => import('../views/observation/ThermalDirectionView'),
+      },
     ],
   },
   {

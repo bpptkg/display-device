@@ -21,6 +21,13 @@
           <SidepanelMenuItem key="3" round="left" to="/observation/rfap-type">
             RF &amp; AP Type
           </SidepanelMenuItem>
+          <SidepanelMenuItem
+            key="4"
+            round="left"
+            to="/observation/thermal-direction"
+          >
+            Thermal Direction
+          </SidepanelMenuItem>
         </div>
       </SidepanelScrollContainer>
     </Sidepanel>
@@ -34,6 +41,9 @@
       </BNavItem>
       <BNavItem to="/observation/rfap-type" active-class="active">
         Type
+      </BNavItem>
+      <BNavItem to="/observation/thermal-direction" active-class="active">
+        Thermal
       </BNavItem>
     </BNav>
 
