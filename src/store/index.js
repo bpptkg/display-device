@@ -24,6 +24,7 @@ import search from './search'
 import seismic from './seismic'
 import sidebarMenu from './sidebar-menu'
 import thermal from './thermal'
+import thermalDirection from './thermal-direction'
 import thermalAxis from './thermal-axis'
 import thermalAxisBbd from './thermal-axis-bbd'
 import thermalAxisDel from './thermal-axis-del'
@@ -71,6 +72,7 @@ export default new Vuex.Store({
     seismic,
     sidebarMenu,
     thermal,
+    thermalDirection,
     thermalAxis,
     thermalAxisBbd,
     thermalAxisDel,

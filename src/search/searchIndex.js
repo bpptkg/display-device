@@ -449,6 +449,10 @@ export default [
     name: 'RF & AP Type',
     path: '/observation/rfap-type',
   },
+  {
+    name: 'Thermal Direction',
+    path: '/observation/thermal-direction',
+  },
   // Magnetic.
   {
     name: 'Magnetic',
