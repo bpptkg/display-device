@@ -387,6 +387,10 @@ const routes = [
         path: 'thermal-direction',
         component: () => import('../views/observation/ThermalDirectionView'),
       },
+      {
+        path: 'seismic-direction',
+        component: () => import('../views/observation/SeismicDirectionView'),
+      },
     ],
   },
   {

@@ -22,6 +22,7 @@ import rfapType from './rfap-type'
 import rsam from './rsam'
 import search from './search'
 import seismic from './seismic'
+import seismicDirection from './seismic-direction'
 import sidebarMenu from './sidebar-menu'
 import thermal from './thermal'
 import thermalDirection from './thermal-direction'
@@ -70,6 +71,7 @@ export default new Vuex.Store({
     rsam,
     search,
     seismic,
+    seismicDirection,
     sidebarMenu,
     thermal,
     thermalDirection,

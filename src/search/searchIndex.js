@@ -453,6 +453,10 @@ export default [
     name: 'Thermal Direction',
     path: '/observation/thermal-direction',
   },
+  {
+    name: 'Seismic Direction',
+    path: '/observation/seismic-direction',
+  },
   // Magnetic.
   {
     name: 'Magnetic',
