@@ -7,7 +7,7 @@
         <RangeSelector
           size="sm"
           custom-enabled
-          :selected="period"
+          :selected="dir.period"
           :items="rangeSelector"
           :max-custom-duration="maxCustomDuration"
           @period-selected="onPeriodChange"
@@ -57,20 +57,21 @@
     </div>
 
     <DNote class="mt-3">
-      &mdash; Direction is the river where the thermal camera first detected a
-      temperature rise after an RF or AP event (Arah kubah termal in the seismic
-      bulletin). <br />
-      &mdash; Direction group: W [Barat] (Sat, Sat_1, Sat_2, Bebeng); S
-      [Selatan] (Krasak, Boyong). <br />
-      &mdash; {{ undetectedCount }} RF &amp; AP events in this period had no
-      thermal direction detected (Tidak terdeteksi) and are not shown.
+      <slot name="note" :undetected-count="undetectedCount">
+        &mdash; Direction is the river where the thermal camera first detected a
+        temperature rise after an RF or AP event (Arah kubah termal in the
+        seismic bulletin). <br />
+        &mdash; Direction group: W [Barat] (Sat, Sat_1, Sat_2, Bebeng); S
+        [Selatan] (Krasak, Boyong). <br />
+        &mdash; {{ undetectedCount }} RF &amp; AP events in this period had no
+        thermal direction detected (Tidak terdeteksi) and are not shown.
+      </slot>
     </DNote>
   </div>
 </template>
 
 <script>
 import { BRow, BCol, BLink } from 'bootstrap-vue'
-import { mapState, mapGetters } from 'vuex'
 import ErrorMessage from '@/components/error-message'
 import RangeSelector from '@/components/range-selector'
 import DChart from '@/components/echarts/chart/DChart'
@@ -117,6 +118,10 @@ export default {
     BCol,
     BLink,
   },
+  props: {
+    namespace: { type: String, default: NAMESPACE },
+    title: { type: String, default: 'Thermal Direction' },
+  },
   data() {
     return {
       maxCustomDuration,
@@ -124,20 +129,29 @@ export default {
     }
   },
   computed: {
-    ...mapState(NAMESPACE, ['error', 'period', 'startTime', 'endTime']),
-    ...mapGetters(NAMESPACE, ['rose', 'roseGroup', 'daily', 'undetectedCount']),
+    dir() {
+      return this.$store.state[this.namespace]
+    },
+
+    error() {
+      return this.dir.error
+    },
+
+    undetectedCount() {
+      return this.getter('undetectedCount')
+    },
 
     subtext() {
-      return createPeriodText(this.startTime, this.endTime)
+      return createPeriodText(this.dir.startTime, this.dir.endTime)
     },
 
     chartOptions() {
       return {
         baseOption: {
           ...baseChartOptions({
-            title: { text: 'Thermal Direction Group', subtext: this.subtext },
+            title: { text: `${this.title} Group`, subtext: this.subtext },
           }),
-          series: createSeries(this.roseGroup),
+          series: createSeries(this.getter('roseGroup')),
         },
         media: mediaQuery(),
       }
@@ -146,28 +160,27 @@ export default {
     chartOptionsBar() {
       return {
         baseOption: {
-          ...baseChartOptionsBar(this.rose, {
-            title: { text: 'Thermal Direction', subtext: this.subtext },
+          ...baseChartOptionsBar(this.getter('rose'), {
+            title: { text: this.title, subtext: this.subtext },
           }),
-          // Thermal direction has no distance, so drop it from the tooltip.
+          grid: { left: 115 },
+          // These directions have no distance, so drop it from the tooltip.
           tooltip: {
             formatter: (p) =>
               `${createCircleTemplate(p.color)} ${p.value[1]}<br />
               ${p.seriesName} count: ${p.value[0]}`,
           },
         },
-        media: [
-          { query: { maxWidth: 575.98 }, option: { grid: { left: 90 } } },
-        ],
       }
     },
 
     chartOptionsStack() {
-      const rivers = Object.keys(this.daily).sort()
+      const daily = this.getter('daily')
+      const directions = Object.keys(daily).sort()
       return {
         baseOption: {
           ...baseChartOptionsStack({
-            title: { text: 'Thermal Direction Stack' },
+            title: { text: `${this.title} Stack` },
           }),
           yAxis: {
             name: 'RF & AP Count',
@@ -177,16 +190,16 @@ export default {
             type: 'value',
           },
           xAxis: createXAxis(
-            toUnixMiliSeconds(this.startTime),
-            toUnixMiliSeconds(this.endTime)
+            toUnixMiliSeconds(this.dir.startTime),
+            toUnixMiliSeconds(this.dir.endTime)
           ),
-          series: rivers.map((river, index) => ({
-            data: this.daily[river],
+          series: directions.map((direction, index) => ({
+            data: daily[direction],
             itemStyle: {
               color:
-                colorMap[smartIndex(index, rivers.length, colorMap.length)],
+                colorMap[smartIndex(index, directions.length, colorMap.length)],
             },
-            name: river,
+            name: direction,
             type: 'bar',
             stack: 'one',
           })),
@@ -201,6 +214,10 @@ export default {
   },
 
   methods: {
+    getter(name) {
+      return this.$store.getters[`${this.namespace}/${name}`]
+    },
+
     update() {
       const charts = ['chart', 'chartbar', 'chartstack'].map(
         (ref) => this.$refs[ref].$refs.chart
@@ -210,7 +227,7 @@ export default {
         chart.showLoading()
       })
 
-      this.$store.dispatch(`${NAMESPACE}/${UPDATE_DATA}`).finally(() => {
+      this.$store.dispatch(`${this.namespace}/${UPDATE_DATA}`).finally(() => {
         const options = [
           this.chartOptions,
           this.chartOptionsBar,
@@ -224,10 +241,10 @@ export default {
     },
 
     onPeriodChange(period, { startTime, endTime }) {
-      this.$store.commit(`${NAMESPACE}/${SET_PERIOD}`, period)
+      this.$store.commit(`${this.namespace}/${SET_PERIOD}`, period)
       if (period.type === DateRangeTypes.CUSTOM) {
-        this.$store.commit(`${NAMESPACE}/${SET_START_TIME}`, startTime)
-        this.$store.commit(`${NAMESPACE}/${SET_END_TIME}`, endTime)
+        this.$store.commit(`${this.namespace}/${SET_START_TIME}`, startTime)
+        this.$store.commit(`${this.namespace}/${SET_END_TIME}`, endTime)
       }
       this.update()
     },

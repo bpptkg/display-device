@@ -28,11 +28,18 @@
           >
             Thermal Direction
           </SidepanelMenuItem>
+          <SidepanelMenuItem
+            key="5"
+            round="left"
+            to="/observation/seismic-direction"
+          >
+            Seismic Direction
+          </SidepanelMenuItem>
         </div>
       </SidepanelScrollContainer>
     </Sidepanel>
 
-    <BNav tabs class="tab-nav">
+    <BNav tabs class="tab-nav flex-nowrap overflow-auto">
       <BNavItem to="/observation/rfap-distance" active-class="active">
         Distance
       </BNavItem>
@@ -44,6 +51,9 @@
       </BNavItem>
       <BNavItem to="/observation/thermal-direction" active-class="active">
         Thermal
+      </BNavItem>
+      <BNavItem to="/observation/seismic-direction" active-class="active">
+        Seismic
       </BNavItem>
     </BNav>
 
