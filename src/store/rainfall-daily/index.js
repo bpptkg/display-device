@@ -81,13 +81,6 @@ export const STATIONS = [
     isVaisala: true,
     isVisible: true,
   },
-  {
-    stationId: 'ngepos',
-    stationName: 'Ngepos',
-    stationLabel: 'Ngepos (Vaisala)',
-    isVaisala: true,
-    isVisible: true,
-  },
 ]
 
 export const SamplingTypes = Object.freeze({
