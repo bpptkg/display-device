@@ -9,6 +9,12 @@ const findOriginalIndex = (stations, stationId) => {
 }
 
 export const createSeries = (allData, stations) => {
+  // ECharts draws no time ticks on an axis without data, so empty stations
+  // borrow the timestamps of a station that has data, with null rainfall.
+  const emptyData = (allData.find((data) => data.length) || []).map(
+    ({ timestamp }) => ({ timestamp, rain_acc: null })
+  )
+
   return stations
     .filter((station) => station.isVisible)
     .map((station, index) => {
@@ -19,7 +25,11 @@ export const createSeries = (allData, stations) => {
 
       return [
         {
-          data: mapFieldColumns(data, 'timestamp', 'rain_acc'),
+          data: mapFieldColumns(
+            data.length ? data : emptyData,
+            'timestamp',
+            'rain_acc'
+          ),
           name: `${station.stationLabel} Rainfall`,
           type: 'bar',
           xAxisIndex: index,
@@ -136,7 +146,11 @@ export function createTooltipFormatter() {
 
       if (param.seriesName.includes('Rainfall')) {
         template.push(createCircleTemplate('#37A2DA'))
-        template.push(` Rainfall: ${value ? value.toFixed(2) : 0} mm <br />`)
+        template.push(
+          value === null
+            ? ' Rainfall: no data <br />'
+            : ` Rainfall: ${value ? value.toFixed(2) : 0} mm <br />`
+        )
       } else {
         template.push(`${param.seriesName}: ${value}`)
       }
